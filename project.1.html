@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lab Maintenance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f2f2f2;
+        padding: 20px;
+    }
+
+    h2 {
+        text-align: center;
+    }
+
+    label {
+        font-size: 18px;
+        display: block;
+        margin: 10px 0;
+    }
+
+    button {
+        width: 100%;
+        padding: 15px;
+        font-size: 18px;
+        background: green;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Lab Maintenance</h2>
+<p id="labText" style="text-align:center;"></p>
+
+<label>
+    <input type="checkbox" id="systemCleaning" value="SYSTEM CLEANING">
+    System Cleaning
+</label>
+
+<label>
+    <input type="checkbox" id="sweeping" value="SWEEPING">
+    Sweeping
+</label>
+
+<label>
+    <input type="checkbox" id="sweepingSystem" value="SWEEPING & SYSTEM CLEANING">
+    Sweeping & System Cleaning
+</label>
+
+<label>
+    <input type="checkbox" id="mopping" value="MOPPING">
+    Mopping
+</label>
+
+<button onclick="submitWork()">Submit</button>
+
+<!-- ✅ HIDDEN GOOGLE FORM -->
+<form id="googleForm"
+      action="https://docs.google.com/forms/d/e/1FAIpQLSdZZvo6UB9u71SMAObdq6qpHlEF6pT6GYtjEQRvmpfs6I6Y2g/formResponse"
+      method="POST"
+      target="hidden_iframe">
+
+    <input type="hidden" name="entry.366432987" id="labField">
+    <input type="hidden" name="entry.1651032605" id="workField">
+</form>
+
+<iframe name="hidden_iframe" style="display:none;"></iframe>
+
+<script>
+    // Get Lab name from QR URL
+    const params = new URLSearchParams(window.location.search);
+    const lab = params.get("lab") || "LAB-08";
+    document.getElementById("labText").innerText = "Lab: " + lab;
+
+    function submitWork() {
+    const checkboxes = [
+        document.getElementById("systemCleaning"),
+        document.getElementById("sweeping"),
+        document.getElementById("sweepingSystem"),
+        document.getElementById("mopping")
+    ];
+
+    let selectedWorks = [];
+
+    checkboxes.forEach(cb => {
+        if (cb.checked) {
+            selectedWorks.push(cb.value);
+        }
+    });
+
+    if (selectedWorks.length === 0) {
+        alert("Please select at least one work");
+        return;
+    }
+
+    // 🔹 Convert multiple selections into ONE string
+    const finalWorkValue = selectedWorks.join(" | ");
+
+    document.getElementById("labField").value = lab;
+    document.getElementById("workField").value = finalWorkValue;
+
+    document.getElementById("googleForm").submit();
+
+    alert("Work submitted successfully!");
+}
+</script>
+
+</body>
+</html>
+
